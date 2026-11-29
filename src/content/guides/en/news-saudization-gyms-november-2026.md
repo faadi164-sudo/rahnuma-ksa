@@ -7,9 +7,11 @@ lang: en
 type: news
 quickAnswer: "From 18 November 2026, men's and women's private gyms and sports centres with four or more employees must have Saudi nationals in at least 15% of 12 designated jobs, including sports coach, personal trainer, football coach, athletics coach and sports supervisor. The Ministry of Human Resources announced it with the Ministry of Sport in November 2025."
 published: 2026-11-10
-lastChecked: 2026-11-23
+lastChecked: 2026-11-29
 draft: false
 sources:
+  - name: "Erickson Immigration Group — Saudi Arabia enforces Saudization of gym and sports jobs; inspections begin (20 Nov 2026)"
+    url: "https://eiglaw.com/saudi-arabia-enforces-saudization-of-gym-and-sports-jobs/"
   - name: "Ministry of Human Resources and Social Development — Localization of professions in private sports centres and gyms"
     url: "https://www.hrsd.gov.sa/en/media-center/news/توطين-المهن-في-المراكز-والصالات-الرياضية-بالقطاع-الخاص"
   - name: "Saudi Gazette — Saudi Arabia to localize 12 jobs in private sports centers and gyms after one year (24 Nov 2025)"
@@ -34,6 +36,8 @@ faq:
   - q: "What happens to gyms that don't comply?"
     a: "The ministry says legal penalties will apply to non-compliant establishments. It hasn't published the amounts in its announcement."
 ---
+
+> **Update, 20 November 2026:** the rule is now in force, and the ministry says inspection teams have started visiting gyms and sports centres in every region.
 
 ## What changes
 
@@ -70,5 +74,6 @@ This decision sets a share for specific jobs. Separately, every employer has an 
 | Procurement jobs | 70% Saudis in 12 procurement jobs | 31 May 2026 |
 | Gyms and sports centres | 15% Saudis in 12 coaching and supervisory jobs | 18 November 2026 |
 | Project management jobs | 70% Saudis (up from 40%) in firms with 3 or more such staff | 14 February 2027 |
+| Finance jobs | 50% Saudis in 17 finance jobs, firms with 2 or more such staff ([details](/guides/news-saudization-finance-may-2027/)) | 23 May 2027 |
 | Nitaqat salary threshold | SAR 5,000 for a Saudi to count fully | 25 April 2027 |
 | Nitaqat salary threshold | SAR 6,000 | 25 April 2028 |
