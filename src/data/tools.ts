@@ -1,6 +1,6 @@
 export interface Tool {
   slug: string;
-  icon: 'idcard' | 'calculator' | 'pin' | 'calendar' | 'send' | 'clock' | 'sun';
+  icon: 'shield' | 'idcard' | 'calculator' | 'pin' | 'calendar' | 'send' | 'clock' | 'sun';
   en: string;
   ur: string;
   desc: string;
@@ -8,6 +8,14 @@ export interface Tool {
 }
 
 export const TOOLS: Tool[] = [
+  {
+    slug: 'ready-to-fly',
+    icon: 'shield',
+    en: 'Ready to Fly: coach for workers coming to Saudi',
+    ur: 'تیار ہو کر اڑیں: سعودی آنے والے ورکرز کا کوچ',
+    desc: 'Skills test, checking a job offer, airport documents and the first month, with checklists and a coach.',
+    descUr: 'سکل ٹیسٹ، نوکری کی تصدیق، ایئرپورٹ کے کاغذات اور پہلا مہینہ، چیک لسٹ اور کوچ کے ساتھ۔',
+  },
   {
     slug: 'iqama-fee-calculator',
     icon: 'idcard',

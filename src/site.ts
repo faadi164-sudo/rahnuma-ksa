@@ -16,6 +16,9 @@ export const SITE = {
   adsensePublisher: 'ca-pub-8037431918456738',
   // Turn on only after AdSense approval.
   adsEnabled: false,
+  // Address of the Ready to Fly coach server's /api/chat (see docs/ready-to-fly-coach.md).
+  // While empty, the coach answers from the page's own checklists and facts, with no AI.
+  coachApiUrl: '',
 };
 
 export const HAS_EMAIL = SITE.email.includes('@');
