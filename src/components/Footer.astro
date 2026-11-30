@@ -26,6 +26,7 @@ const year = new Date().getFullYear();
       </nav>
       <nav aria-label={t.tools}>
         <strong>{t.tools}</strong>
+        <a href={url(`${ur ? 'ur/' : ''}tools/ready-to-fly/`)}>{L('Ready to Fly coach', 'تیار ہو کر اڑیں کوچ')}</a>
         <a href={url(`${ur ? 'ur/' : ''}tools/iqama-fee-calculator/`)}>{L('Iqama fee calculator', 'اقامہ فیس کیلکولیٹر')}</a>
         <a href={url(`${ur ? 'ur/' : ''}tools/end-of-service-calculator/`)}>{L('End-of-service calculator', 'اینڈ آف سروس کیلکولیٹر')}</a>
         <a href={url(`${ur ? 'ur/' : ''}tools/postal-code-finder/`)}>{L('Postal code finder', 'پوسٹل کوڈ')}</a>

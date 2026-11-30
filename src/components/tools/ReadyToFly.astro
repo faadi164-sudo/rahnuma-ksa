@@ -1,0 +1,246 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { SITE } from '../../site';
+import { RTF, RTF_SOURCES } from '../../data/ready-to-fly';
+
+interface Props { lang?: 'en' | 'ur' }
+const { lang = 'en' } = Astro.props;
+const ur = lang === 'ur';
+const L = (en: string, u: string) => (ur ? u : en);
+const C = RTF[lang];
+const data = JSON.stringify({ ...C, lang, api: SITE.coachApiUrl }).replace(/</g, '\\u003c');
+---
+<ToolLayout
+  lang={lang}
+  title={L('Ready to Fly: free coach for workers going to Saudi Arabia', 'تیار ہو کر اڑیں: سعودی عرب جانے والے ورکرز کا مفت کوچ')}
+  description={L(
+    'Free checklists and coach for Pakistani workers going to Saudi Arabia: the skills test, checking a job offer, airport documents and the first month.',
+    'سعودی عرب جانے والے پاکستانی ورکرز کے لیے مفت کوچ: سکل ٹیسٹ، نوکری کی تصدیق، ایئرپورٹ کے کاغذات اور پہلا مہینہ۔',
+  )}
+  slug="ready-to-fly"
+  intro={L(
+    'Four gates to clear before you fly: the skills test, a real job offer, the right papers at the airport, and your first month. Tick each step and ask the coach anything about them.',
+    'اڑنے سے پہلے چار گیٹ: سکل ٹیسٹ، اصلی نوکری، ایئرپورٹ کے پورے کاغذات، اور سعودی میں پہلا مہینہ۔ ہر قدم پر نشان لگائیں اور کوچ سے سوال پوچھیں۔',
+  )}
+  sources={RTF_SOURCES}
+  lastChecked={L('30 November 2026', '30 نومبر 2026')}
+>
+  <script type="application/json" id="rtf-data" set:html={data} />
+  <div class="rtf">
+    <section class="pass" aria-label={L('Your boarding pass', 'آپ کا بورڈنگ پاس')}>
+      <div class="pass-main">
+        <div class="route" dir="ltr">
+          <span>LHE<small>Pakistan</small></span><span class="line" id="rtf-plane"></span><span>RUH<small>Saudi Arabia</small></span>
+        </div>
+        <div class="gates" id="rtf-gates"></div>
+      </div>
+      <div class="pass-stub"><div class="stamp" id="rtf-stamp" dir="ltr">0%</div><p>{C.ui.ready}</p></div>
+    </section>
+    <div class="tabs" id="rtf-tabs" role="tablist"></div>
+    <section class="panel" id="rtf-view" aria-live="polite"></section>
+    <p class="privacy">{C.ui.privacy}</p>
+  </div>
+  <Fragment slot="notes">
+    <h2>{L('About this coach', 'اس کوچ کے بارے میں')}</h2>
+    <p>{L(
+      'Items marked "To confirm" come from news or secondary sources, or could not be checked against an official page yet. Confirm them with the Protector of Emigrants office, the Bureau of Emigration, NAVTTC or the Pakistan Embassy before you rely on them. This page is guidance, not legal advice.',
+      '"تصدیق کریں" والی باتیں خبروں یا دوسرے ذرائع سے لی گئی ہیں، یا ابھی سرکاری صفحے سے چیک نہیں ہو سکیں۔ ان پر بھروسہ کرنے سے پہلے پروٹیکٹر آفس، بیورو آف امیگریشن، NAVTTC یا پاکستانی سفارت خانے سے تصدیق کریں۔ یہ صفحہ رہنمائی ہے، قانونی مشورہ نہیں۔',
+    )}</p>
+  </Fragment>
+</ToolLayout>
+
+<style>
+  .rtf { display: grid; gap: 14px; max-width: 860px; }
+  .pass { background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 10px 30px rgba(14, 42, 35, 0.1); display: grid; grid-template-columns: minmax(0, 1fr) 150px; overflow: hidden; }
+  .pass-main { padding: 16px 20px; }
+  .pass-stub { border-inline-start: 2px dashed var(--line); background: var(--tint); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; text-align: center; }
+  .pass-stub p { margin: 6px 0 0; font-size: 14px; }
+  .route { display: flex; align-items: center; gap: 10px; font: 800 26px/1.2 var(--font-head); color: var(--ink); }
+  .route small { display: block; font: 400 12px var(--font-body); color: var(--muted); }
+  .line { flex: 1; height: 2px; position: relative; background: repeating-linear-gradient(90deg, var(--muted) 0 6px, transparent 6px 12px); }
+  .line::after { content: '✈'; position: absolute; left: var(--p, 0%); top: -16px; font-size: 20px; color: var(--accent); transition: left 0.6s; }
+  .gates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  .stamp { width: 96px; height: 96px; border-radius: 50%; border: 3px solid var(--amber); display: grid; place-items: center; font: 800 26px var(--font-head); color: var(--amber-dark); transform: rotate(-12deg); }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .privacy { font-size: 14px; color: var(--muted); margin: 0; }
+  @media (max-width: 600px) {
+    .pass { grid-template-columns: minmax(0, 1fr); }
+    .pass-stub { border-inline-start: 0; border-top: 2px dashed var(--line); flex-direction: row; gap: 14px; }
+    .stamp { width: 64px; height: 64px; font-size: 18px; }
+    .gates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  /* Elements created by the script */
+  .rtf :global(.gate) { border: 0; background: var(--surface); border-radius: 10px; padding: 6px 10px; text-align: start; cursor: pointer; font: inherit; font-size: 14px; color: var(--ink); min-height: 48px; }
+  .rtf :global(.gate b) { display: block; font: 600 11px var(--font-body); color: var(--muted); }
+  .rtf :global(.gate[aria-current='true']) { outline: 2px solid var(--accent); }
+  .rtf :global(.bar) { height: 5px; border-radius: 5px; background: var(--line); overflow: hidden; margin-top: 4px; }
+  .rtf :global(.bar i) { display: block; height: 100%; background: var(--accent); transition: width 0.5s; }
+  .rtf :global(.tab) { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 99px; padding: 4px 16px; font: inherit; font-size: 15px; cursor: pointer; min-height: 44px; }
+  .rtf :global(.tab[aria-selected='true']) { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .rtf :global(.panel h2) { font-size: 22px; margin: 0 0 4px; }
+  .rtf :global(.intro) { color: var(--muted); margin: 0 0 10px; font-size: 15px; }
+  .rtf :global(.fact) { background: var(--amber-tint); border: 1px solid var(--amber-line); border-radius: 12px; padding: 8px 14px; margin: 10px 0; }
+  .rtf :global(.flag) { display: flex; gap: 10px; align-items: flex-start; background: var(--amber-tint); border-radius: 12px; padding: 6px 14px; margin: 8px 0; cursor: pointer; }
+  .rtf :global(.items) { list-style: none; margin: 0; padding: 0; }
+  .rtf :global(.items li) { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line-soft); }
+  .rtf :global(input[type='checkbox']) { width: 24px; height: 24px; margin-top: 8px; accent-color: var(--accent); }
+  .rtf :global(.tag) { font: 600 11px/1.6 var(--font-body); padding: 2px 8px; border-radius: 99px; margin-inline-start: 6px; white-space: nowrap; display: inline-block; vertical-align: middle; text-decoration: none; }
+  .rtf :global(.tag.src) { background: var(--tint); color: var(--accent-dark); }
+  .rtf :global(.tag.confirm) { background: var(--amber-tint); color: var(--amber-dark); border: 1px solid var(--amber-line); }
+  .rtf :global(.result) { font-weight: 700; font-size: 18px; margin: 12px 0; }
+  .rtf :global(.log) { min-height: 240px; max-height: 60vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 4px; }
+  .rtf :global(.msg) { max-width: 88%; padding: 8px 14px; border-radius: 16px; white-space: pre-wrap; }
+  .rtf :global(.me) { align-self: flex-start; background: var(--accent); color: #fff; border-end-start-radius: 4px; }
+  .rtf :global(.bot) { align-self: flex-end; background: var(--tint); border-end-end-radius: 4px; }
+  .rtf :global(.say) { border: 0; background: none; color: var(--accent-dark); font: 600 13px var(--font-body); cursor: pointer; padding: 4px 0; min-height: 32px; }
+  .rtf :global(.chips) { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
+  .rtf :global(.chips button) { border: 1px solid var(--accent); background: #fff; color: var(--ink); border-radius: 99px; padding: 2px 12px; font: inherit; font-size: 14px; cursor: pointer; min-height: 40px; }
+  .rtf :global(.ask) { display: flex; gap: 8px; align-items: center; }
+  .rtf :global(.ask textarea) { flex: 1; resize: none; border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px; font: inherit; font-size: 16px; height: 58px; }
+  .rtf :global(.ic) { width: 48px; height: 48px; flex: none; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 20px; cursor: pointer; }
+  .rtf :global(.ic.mic) { background: var(--amber); }
+  .rtf :global(.ic.on) { animation: rtfpulse 1s infinite; }
+  .rtf :global(.mode) { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  @keyframes rtfpulse { 50% { box-shadow: 0 0 0 8px rgba(180, 83, 9, 0.25); } }
+  @media (prefers-reduced-motion: reduce) { .line::after, .rtf :global(.bar i) { transition: none; } .rtf :global(.ic.on) { animation: none; } }
+</style>
+
+<script>
+  type Src = { t: string; u: string };
+  type Item = { text: string; src?: Src; confirm?: boolean };
+  type Gate = { id: string; name: string; intro: string; facts?: { text: string; src?: Src }[]; flags?: string[]; items: Item[] };
+  type Msg = { role: 'user' | 'assistant'; content: string };
+  const D = JSON.parse(document.getElementById('rtf-data')!.textContent!) as {
+    gates: Gate[]; chips: string[]; ui: Record<string, string>; lang: 'en' | 'ur'; api: string;
+  };
+  const U = D.ui, G = D.gates;
+  const $ = (id: string) => document.getElementById(id)!;
+  const esc = (s: string) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const store = {
+    get<T>(k: string, d: T): T { try { return JSON.parse(localStorage.getItem('rtf:' + k) || 'null') ?? d; } catch { return d; } },
+    set(k: string, v: unknown) { try { localStorage.setItem('rtf:' + k, JSON.stringify(v)); } catch { /* private mode */ } },
+  };
+  const ticks: Record<string, boolean> = store.get('ticks', {});
+  const flags: Record<string, boolean> = store.get('flags', {});
+  let tab: string = store.get('tab', 'coach');
+  const history: Msg[] = [];
+  let busy = false;
+
+  const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+  const voice = () => { try { return speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith(D.lang)); } catch { return undefined; } };
+
+  const pct = (g: Gate) => g.items.length ? g.items.filter((_, i) => ticks[g.id + i]).length / g.items.length : 0;
+  const tag = (it: { src?: Src; confirm?: boolean }) =>
+    it.src ? `<a class="tag src" href="${esc(it.src.u)}" target="_blank" rel="noopener" dir="ltr">${esc(U.source)}: ${esc(it.src.t)}</a>`
+    : it.confirm ? `<span class="tag confirm">${esc(U.confirm)}</span>` : '';
+
+  function drawPass() {
+    $('rtf-gates').innerHTML = G.map((g, i) =>
+      `<button class="gate" type="button" data-t="${g.id}" aria-current="${tab === g.id}"><b>${esc(U.gate)} ${i + 1}</b>${esc(g.name)}<div class="bar"><i style="width:${Math.round(pct(g) * 100)}%"></i></div></button>`).join('');
+    const all = Math.round((G.reduce((a, g) => a + pct(g), 0) / G.length) * 100);
+    $('rtf-stamp').textContent = all + '%';
+    $('rtf-plane').style.setProperty('--p', `calc(${all}% - ${all / 5}px)`);
+  }
+  function drawTabs() {
+    const t = [['coach', U.ask], ...G.map((g) => [g.id, g.name])];
+    $('rtf-tabs').innerHTML = t.map(([id, n]) => `<button class="tab" type="button" role="tab" data-t="${id}" aria-selected="${tab === id}">${esc(n)}</button>`).join('');
+  }
+  function drawGate(g: Gate) {
+    let h = `<h2>${esc(g.name)}</h2><p class="intro">${esc(g.intro)}</p>`;
+    if (g.flags) {
+      h += g.flags.map((f, i) => `<label class="flag"><input type="checkbox" data-f="${i}" ${flags[i] ? 'checked' : ''}><span>${esc(f)}</span></label>`).join('');
+      const n = Object.values(flags).filter(Boolean).length;
+      h += `<p class="result">${esc(n ? U.flagsFound.replace('{n}', String(n)) : U.noFlags)}</p>`;
+    }
+    (g.facts || []).forEach((f) => (h += `<p class="fact">${esc(f.text)} ${tag(f)}</p>`));
+    if (g.flags) h += `<h2>${esc(U.steps)}</h2>`;
+    h += `<ul class="items">${g.items.map((it, i) => `<li><input type="checkbox" id="rtf-${g.id}${i}" data-k="${g.id + i}" ${ticks[g.id + i] ? 'checked' : ''}><label for="rtf-${g.id}${i}">${esc(it.text)} ${tag(it)}</label></li>`).join('')}</ul>`;
+    h += `<p class="mode">${esc(U.saved)}</p>`;
+    $('rtf-view').innerHTML = h;
+  }
+  function drawCoach() {
+    $('rtf-view').innerHTML = `<div class="log" id="rtf-log"></div>
+      <div class="chips">${D.chips.map((c) => `<button type="button" data-q="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+      <form class="ask" id="rtf-form"><textarea id="rtf-q" placeholder="${esc(U.placeholder)}" aria-label="${esc(U.placeholder)}"></textarea>
+      ${SR ? `<button type="button" class="ic mic" id="rtf-mic" title="${esc(U.mic)}" aria-label="${esc(U.mic)}">🎤</button>` : ''}
+      <button class="ic" title="${esc(U.send)}" aria-label="${esc(U.send)}">➤</button></form>
+      <p class="mode">${esc(D.api ? U.aiOn : U.aiOff)}</p>`;
+    if (!history.length) addMsg('bot', U.hello);
+    else history.forEach((m) => addMsg(m.role === 'user' ? 'me' : 'bot', m.content));
+  }
+  function addMsg(who: 'me' | 'bot', text: string) {
+    const log = document.getElementById('rtf-log');
+    if (!log) return null;
+    const d = document.createElement('div'); d.className = 'msg ' + who;
+    const p = document.createElement('div'); p.textContent = text; d.appendChild(p);
+    if (who === 'bot' && voice()) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'say'; b.textContent = '▶ ' + U.listen;
+      b.onclick = () => speak(p.textContent || ''); d.appendChild(b);
+    }
+    log.appendChild(d); log.scrollTop = log.scrollHeight; return p;
+  }
+  function speak(t: string) {
+    const v = voice(); if (!v) return;
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = 0.9; speechSynthesis.speak(u);
+  }
+  // Answer from the page's own content when no coach server is set or it fails.
+  function offline(q: string) {
+    const s = q.toLowerCase();
+    const g = /ویزا|visa|ایجنٹ|agent|اصلی|fake|نوکری|job|فیس|fee|charge/.test(s) ? G[1]
+      : /ایئرپورٹ|airport|کاغذ|offload|آف لوڈ|document|paper/.test(s) ? G[2]
+      : /ٹیسٹ|test|svp|تکامل|fail|فیل/.test(s) ? G[0]
+      : /اقامہ|iqama|تنخواہ|salary|پاسپورٹ|passport|ہنڈی|hundi|money/.test(s) ? G[3] : null;
+    if (!g) return U.other;
+    const pts = (g.flags ? g.flags.map((f) => U.danger + f) : g.items.map((i) => i.text)).slice(0, 6).map((x) => '• ' + x).join('\n');
+    return [g.name + ': ' + g.intro, ...(g.facts || []).map((f) => f.text), pts, U.next.replace('{g}', g.name)].join('\n\n');
+  }
+  async function ask(raw: string) {
+    const q = raw.trim(); if (!q || busy) return; busy = true;
+    addMsg('me', q); history.push({ role: 'user', content: q });
+    const out = addMsg('bot', '…');
+    let text: string;
+    try {
+      if (!D.api) throw new Error('no api');
+      const profile = `Worker progress: ${G.map((g) => `${g.name} ${Math.round(pct(g) * 100)}%`).join(', ')}. Red flags ticked: ${(G[1].flags || []).filter((_, i) => flags[i]).join(' | ') || 'none'}.`;
+      const r = await fetch(D.api, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-12), profile }) });
+      if (r.status === 429) text = U.busy;
+      else if (!r.ok) throw new Error('api ' + r.status);
+      else text = (await r.json()).text;
+    } catch { text = offline(q); }
+    if (out) out.textContent = text;
+    history.push({ role: 'assistant', content: text });
+    busy = false;
+  }
+  let rec: any = null;
+  function mic(btn: HTMLElement) {
+    if (rec) { rec.stop(); return; }
+    const q = document.getElementById('rtf-q') as HTMLTextAreaElement, base = q.value;
+    rec = new SR(); rec.lang = D.lang === 'ur' ? 'ur-PK' : 'en-US'; rec.interimResults = true;
+    rec.onresult = (e: any) => { q.value = (base + ' ' + Array.from(e.results).map((x: any) => x[0].transcript).join(' ')).trim(); };
+    rec.onend = rec.onerror = () => { rec = null; btn.classList.remove('on'); };
+    btn.classList.add('on');
+    try { rec.start(); } catch { rec.onend(); }
+  }
+  function render() { drawTabs(); drawPass(); const g = G.find((x) => x.id === tab); g ? drawGate(g) : drawCoach(); }
+
+  const root = document.querySelector('.rtf')!;
+  root.addEventListener('click', (e) => {
+    const el = e.target as HTMLElement;
+    const t = el.closest<HTMLElement>('[data-t]'); if (t) { tab = t.dataset.t!; store.set('tab', tab); render(); return; }
+    const c = el.closest<HTMLElement>('[data-q]'); if (c) { ask(c.dataset.q!); return; }
+    const m = el.closest<HTMLElement>('#rtf-mic'); if (m) mic(m);
+  });
+  root.addEventListener('change', (e) => {
+    const el = e.target as HTMLInputElement;
+    if (el.dataset.k) { ticks[el.dataset.k] = el.checked; store.set('ticks', ticks); drawPass(); }
+    if (el.dataset.f !== undefined) { flags[el.dataset.f] = el.checked; store.set('flags', flags); drawGate(G[1]); }
+  });
+  root.addEventListener('submit', (e) => { e.preventDefault(); const q = document.getElementById('rtf-q') as HTMLTextAreaElement; ask(q.value); q.value = ''; });
+  root.addEventListener('keydown', (e) => {
+    const ke = e as KeyboardEvent, el = e.target as HTMLTextAreaElement;
+    if (el.id === 'rtf-q' && ke.key === 'Enter' && !ke.shiftKey) { e.preventDefault(); ask(el.value); el.value = ''; }
+  });
+  try { speechSynthesis.onvoiceschanged = () => { if (tab === 'coach') render(); }; } catch { /* no speech */ }
+  render();
+</script>
