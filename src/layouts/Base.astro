@@ -22,7 +22,7 @@ interface Props {
 }
 
 const { title, description, lang = 'en', path, altPath, schema = [], noindex = false, ogType = 'website', ogImage } = Astro.props;
-const fontsHref = `https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800${lang === 'ur' ? '&family=Noto+Nastaliq+Urdu:wght@400;600' : ''}&display=swap`;
+const fontsHref = `https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap`;
 const fallbackOg = `og/default-${lang}.jpg`;
 const ogFile = ogImage && fs.existsSync(`public/${ogImage}`) ? ogImage : fallbackOg;
 const t = T[lang];
@@ -92,7 +92,7 @@ const urPath = lang === 'ur' ? path : altPath;
     <link rel="sitemap" href={url('sitemap-index.xml')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    {/* Fonts load without blocking the first paint. The Urdu font is only requested on Urdu pages. */}
+    {/* Fonts load without blocking the first paint. The Nastaliq Urdu font file is only downloaded by pages that show Urdu text, including the English home page's Urdu card and the language switch. */}
     <link rel="preload" as="style" href={fontsHref} onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href={fontsHref} /></noscript>
     {/* AdSense site verification. The ad script itself is added only after approval (SITE.adsEnabled). */}
